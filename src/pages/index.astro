@@ -1,0 +1,391 @@
+---
+// The landing page. The user guide (Starlight) lives under /docs/.
+import logo from '../assets/logo.svg';
+import Screenshot from '../components/Screenshot.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const site = 'https://greaterthanx.github.io';
+const title = 'Breaklet: short breaks, made easy';
+const description =
+	'A Mac menu-bar app that gently reminds you to get up when you’ve been sitting too long, then stays out of your way.';
+const shareImage = `${site}${base}/og-image.png`;
+
+const steps = [
+	{ title: 'Work as usual', text: 'Breaklet sits in your menu bar and counts how long you’ve been sitting.' },
+	{
+		title: 'Get a gentle nudge',
+		text: 'After an hour, or whatever time you choose, a quiet reminder suggests a walk, a stretch or standing up.',
+	},
+	{
+		title: 'Step away',
+		text: 'A few minutes away from your Mac counts as a break, reminder or not. Then the count starts again.',
+	},
+];
+
+const features = [
+	{ title: 'Notices when you step away', text: 'No clicking needed. Time away from your Mac counts as a break.' },
+	{ title: 'Never interrupts a call', text: 'Reminders wait while your microphone or camera is in use.' },
+	{ title: 'Made for standing desks', text: 'Tell it you’re standing and your sitting time stops counting.' },
+	{ title: 'Pause whenever you like', text: 'For half an hour, until tomorrow, or outside your working hours.' },
+	{ title: 'Easy to snooze or skip', text: 'It’s a nudge, not a nag. Snooze, skip or stand instead.' },
+	{ title: 'Fits your Mac', text: 'Light and dark, larger text, and English, French, Spanish or German.' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+		<link rel="canonical" href={`${site}${base}/`} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={`${site}${base}/`} />
+		<meta property="og:image" content={shareImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="Breaklet: short breaks, made easy. For macOS 14 and later." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script data-goatcounter="https://breaklet.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+		<style>
+			:root {
+				--bg: #fbfbfd;
+				--surface: #ffffff;
+				--surface-alt: #f2f5fb;
+				--text: #1d1d1f;
+				--muted: #5f5f66;
+				--accent: #1e6ff0;
+				--accent-ink: #1559c9;
+				--border: rgb(0 0 0 / 0.08);
+				--shadow: 0 12px 40px rgb(30 60 120 / 0.14);
+				color-scheme: light;
+			}
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: #141517;
+					--surface: #1c1d20;
+					--surface-alt: #1a1d24;
+					--text: #f2f2f4;
+					--muted: #a8a8b0;
+					--accent: #5b9bff;
+					--accent-ink: #8ab8ff;
+					--border: rgb(255 255 255 / 0.1);
+					--shadow: 0 12px 40px rgb(0 0 0 / 0.45);
+					color-scheme: dark;
+				}
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--text);
+				font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+				line-height: 1.5;
+				-webkit-font-smoothing: antialiased;
+			}
+			a {
+				color: var(--accent-ink);
+			}
+			/* No single word left alone on a line: short centred lines are balanced, the rest
+			   avoid a lone last word. Browsers without support just wrap normally. */
+			h1,
+			h2,
+			h3,
+			.lede,
+			.sub,
+			.privacy p {
+				text-wrap: balance;
+			}
+			p,
+			li {
+				text-wrap: pretty;
+			}
+			.wrap {
+				max-width: 1080px;
+				margin: 0 auto;
+				padding: 0 16px;
+			}
+
+			/* Header */
+			header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 16px;
+				padding: 20px 0;
+			}
+			.brand {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				font-weight: 700;
+				font-size: 1.15rem;
+				color: var(--text);
+				text-decoration: none;
+			}
+			.brand img {
+				width: 32px;
+				height: 32px;
+			}
+			nav {
+				display: flex;
+				gap: 20px;
+				font-size: 0.95rem;
+			}
+			nav a {
+				color: var(--muted);
+				text-decoration: none;
+			}
+			nav a:hover {
+				color: var(--text);
+			}
+
+			/* Hero */
+			.hero {
+				text-align: center;
+				padding: 56px 0 40px;
+			}
+			.hero .icon {
+				width: 112px;
+				height: 112px;
+			}
+			h1 {
+				font-size: clamp(2.4rem, 7vw, 4rem);
+				line-height: 1.05;
+				letter-spacing: -0.03em;
+				margin: 16px 0 12px;
+			}
+			.lede {
+				font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+				color: var(--muted);
+				max-width: 36rem;
+				margin: 0 auto 28px;
+			}
+			.cta {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				align-items: center;
+				gap: 12px 20px;
+			}
+			.soon {
+				display: inline-block;
+				padding: 12px 22px;
+				border-radius: 999px;
+				background: var(--accent);
+				color: #fff;
+				font-weight: 600;
+			}
+			.cta a {
+				font-weight: 600;
+			}
+			.hero .shot {
+				margin: 48px auto 0;
+			}
+
+			/* Sections */
+			section {
+				padding: 64px 0;
+			}
+			h2 {
+				font-size: clamp(1.6rem, 4vw, 2.2rem);
+				letter-spacing: -0.02em;
+				text-align: center;
+				margin: 0 0 12px;
+			}
+			.sub {
+				text-align: center;
+				color: var(--muted);
+				max-width: 34rem;
+				margin: 0 auto 40px;
+			}
+			.steps {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+				gap: 20px;
+				counter-reset: step;
+			}
+			.steps li,
+			.feature {
+				background: var(--surface);
+				border: 1px solid var(--border);
+				border-radius: 16px;
+				padding: 24px;
+			}
+			.steps li::before {
+				counter-increment: step;
+				content: counter(step);
+				display: inline-grid;
+				place-items: center;
+				width: 32px;
+				height: 32px;
+				border-radius: 50%;
+				background: var(--accent);
+				color: #fff;
+				font-weight: 700;
+				margin-bottom: 12px;
+			}
+			h3 {
+				font-size: 1.1rem;
+				margin: 0 0 6px;
+			}
+			.steps p,
+			.feature p {
+				margin: 0;
+				color: var(--muted);
+			}
+			.features {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+				gap: 20px;
+			}
+			.patterns {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+				gap: 32px;
+				align-items: start;
+			}
+
+			/* Privacy */
+			.privacy {
+				background: var(--surface-alt);
+				border-radius: 24px;
+				padding: 48px 24px;
+				text-align: center;
+			}
+			.privacy p {
+				color: var(--muted);
+				max-width: 32rem;
+				margin: 0 auto 12px;
+			}
+
+			/* Footer */
+			footer {
+				border-top: 1px solid var(--border);
+				padding: 32px 0 48px;
+				color: var(--muted);
+				font-size: 0.9rem;
+			}
+			footer .wrap {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 16px;
+			}
+			footer nav {
+				flex-wrap: wrap;
+			}
+		</style>
+	</head>
+	<body>
+		<div class="wrap">
+			<header>
+				<a class="brand" href={`${base}/`}>
+					<img src={logo.src} alt="" width="32" height="32" />
+					<span>Breaklet</span>
+				</a>
+				<nav aria-label="Main">
+					<a href={`${base}/docs/`}>User guide</a>
+					<a href={`${base}/docs/faq/`}>FAQ</a>
+				</nav>
+			</header>
+
+			<main>
+				<div class="hero">
+					<img class="icon" src={logo.src} alt="" width="112" height="112" />
+					<h1>Short breaks, made easy.</h1>
+					<p class="lede">{description}</p>
+					<div class="cta">
+						<span class="soon">Coming soon for macOS 14 and later</span>
+						<a href={`${base}/docs/`}>Read the user guide</a>
+					</div>
+					<div class="shot">
+						<Screenshot
+							name="panel"
+							alt="The Breaklet panel: sitting for 22 minutes, 38 minutes to the next break, buttons to switch to standing, take a break or pause, and today's breaks, sitting and standing time."
+							eager
+						/>
+					</div>
+				</div>
+
+				<section aria-labelledby="how">
+					<h2 id="how">How it works</h2>
+					<p class="sub">Nothing to set up. Open it and get back to work.</p>
+					<ol class="steps">
+						{
+							steps.map((s) => (
+								<li>
+									<h3>{s.title}</h3>
+									<p>{s.text}</p>
+								</li>
+							))
+						}
+					</ol>
+				</section>
+
+				<section aria-labelledby="gentle">
+					<h2 id="gentle">Gentle by design</h2>
+					<p class="sub">Breaklet stays in the menu bar and only speaks up when it’s time for a break.</p>
+					<div class="features">
+						{
+							features.map((f) => (
+								<div class="feature">
+									<h3>{f.title}</h3>
+									<p>{f.text}</p>
+								</div>
+							))
+						}
+					</div>
+				</section>
+
+				<section aria-labelledby="patterns">
+					<h2 id="patterns">See your patterns</h2>
+					<p class="sub">
+						Today shows how your day is going. History shows the breaks you took, and the ones you skipped, across
+						weeks, so you can see what works for you.
+					</p>
+					<div class="patterns">
+						<Screenshot
+							name="today"
+							alt="Breaklet's Today page: how the day split between sitting, standing and breaks, and a bar for each time you sat."
+						/>
+						<Screenshot
+							name="history"
+							alt="Breaklet's History page for a week: 30 breaks, no skipped reminders, and a daily timeline of sitting, standing, and breaks."
+						/>
+					</div>
+				</section>
+
+				<section aria-labelledby="privacy">
+					<div class="privacy">
+						<h2 id="privacy">Everything stays on your Mac</h2>
+						<p>No account, no tracking, and nothing sent to us. Breaklet never records what you type or which apps you use. Purchases go through the App Store.</p>
+						<a href={`${base}/docs/privacy/`}>Privacy policy</a>
+					</div>
+				</section>
+			</main>
+		</div>
+
+		<footer>
+			<div class="wrap">
+				<span>Breaklet for macOS 14 (Sonoma) or later · © 2026 GreaterthanX</span>
+				<nav aria-label="Footer">
+					<a href={`${base}/docs/`}>User guide</a>
+					<a href={`${base}/docs/faq/`}>FAQ</a>
+					<a href={`${base}/docs/privacy/`}>Privacy</a>
+					<a href="mailto:hello@greaterthanx.ca?subject=Breaklet%20feedback">Email feedback</a>
+					<a href="https://github.com/greaterthanx/breaklet/issues">Report a problem</a>
+				</nav>
+			</div>
+		</footer>
+	</body>
+</html>

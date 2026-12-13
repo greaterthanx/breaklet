@@ -1,0 +1,60 @@
+---
+title: History
+description: See your breaks over time, find your patterns, and export or delete your data.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+Open History from the clock icon at the bottom of the panel, or press ⌘Y while the panel is open.
+
+<Screenshot name="history" alt="The History page for a week: six stat tiles above a break pattern timeline showing sitting, standing, and break blocks across each day alongside Breaks, Break time, and At desk columns." />
+
+## Choosing a period
+
+Use **Day**, **Week** and **Month** at the top right. **All** appears once you've used Breaklet for a week, when there's enough to show patterns.
+
+## Looking back
+
+**Day**, **Week** and **Month** open on today, this week and this month. To look further back:
+
+- Click **‹** or **›** beside the date, or press **←** and **→** (or **⌘[** and **⌘]**). They skip days, weeks and months with nothing recorded, such as weekends.
+- Click the calendar and pick a day. Days with history have a dot; the others are dimmed. On Week and Month, you get the week or month with that day in it.
+- On **Week** or **Month**, click a day's row in the break pattern to open that day, then click **Back to week** or **Back to month** to return.
+
+**Back to today** (or **Back to this week**, **Back to this month**) returns to now. Switching between Day, Week and Month keeps your place: a week in November opens November on Month. History always opens on today.
+
+On **Day**, under the numbers and the break pattern, **What happened** lists the day's sitting stretches, breaks, standing, pauses and reminders with their times, the same list as on the Today page. Its filters are shared with the Today page.
+
+## The numbers
+
+Up to six tiles sum up the period. A tile with nothing to say yet is hidden, and hovering over one explains it.
+
+| Tile | What it shows |
+|---|---|
+| **Breaks** | How many breaks you took, and about how many a day. |
+| **Time on breaks** | Their total length, and the average break. |
+| **Skip rate** | The share of reminders you skipped or ignored. |
+| **Streak** | Days in a row with no skipped or ignored reminders. Days without reminders don't break it. |
+| **Longest sitting** | Your longest stretch without a break, and the average time between breaks. |
+| **Standing** | How much of your desk time you spent standing. |
+
+A reminder counts as **ignored** if it came back because you kept working without answering. Take a break soon after, and it's forgiven.
+
+## Break pattern
+
+On **Day**, **Week**, and **Month**, each day appears as a proportional timeline bar beside its total breaks, break time, and time at your desk:
+
+- **Blue**: sitting.
+- **Light blue**: standing.
+- **Green**: breaks.
+
+Hover over any part of a bar to see the exact times and duration in the card footer. The time axis runs from 8 am to 6 pm, widening for early or late days. If you've set [working hours](/breaklet/docs/pausing/#working-hours), it follows those instead. On **All**, the pattern switches to a weekday-by-hour grid across all your history, so you can see which days and times you tend to take or miss breaks.
+
+## Your data
+
+At the bottom of the History page:
+
+- **Export CSV…** saves your whole history as five spreadsheet files (daily summaries, segments, reminders, breaks and posture changes) in a new folder, then shows it in Finder. They open in Numbers, Excel or Google Sheets.
+- **Delete History…** erases every recorded day, including today's totals. It can't be undone, so consider exporting first.
+
+Everything stays on your Mac. Breaklet records when you sat, stood, were away or paused, and how you answered reminders. It never records keystrokes, the apps you use or window titles. See the [privacy policy](/breaklet/docs/privacy/).

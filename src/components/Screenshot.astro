@@ -1,0 +1,142 @@
+---
+// A screenshot of Breaklet, light first, with a Light | Dark toggle to see the other.
+// Used by the landing page and the user guide. The files are copied in by scripts/screenshots.sh:
+// src/assets/screenshots/<lang>/<name>-<light|dark>.png, only for the pages in published.txt
+//
+//   <Screenshot name="today" alt="The Today page, with …" />
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	/** The page captured, e.g. "today", "history", "reminders". */
+	name: string;
+	/** What the screenshot shows, for screen readers. */
+	alt: string;
+	lang?: string;
+	caption?: string;
+	/** Load straight away (the first screenshot on a page) instead of when scrolled to. */
+	eager?: boolean;
+}
+
+const { name, alt, lang = 'en', caption, eager = false } = Astro.props;
+// Every image in the folder ends up in dist/ (and is public), used or not, so the folder holds only
+// the pages listed in published.txt. The full set lives in design/screenshots/, outside the site.
+import publishedList from '../assets/screenshots/published.txt?raw';
+
+const published = new Set(
+	publishedList
+		.split('\n')
+		.map((line) => line.replace(/#.*/, '').trim())
+		.filter(Boolean),
+);
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/screenshots/*/*.png', { eager: true });
+for (const path of Object.keys(files)) {
+	const page = path.match(/\/([^/]+)-(?:light|dark)\.png$/)?.[1];
+	if (!page || !published.has(page)) {
+		throw new Error(
+			`${path} isn't in published.txt, so it mustn't be in the site (it would be public). Run scripts/screenshots.sh --sync to remove it.`,
+		);
+	}
+}
+const find = (look: string) => files[`../assets/screenshots/${lang}/${name}-${look}.png`]?.default;
+const light = find('light');
+const dark = find('dark');
+if (!light || !dark) {
+	throw new Error(
+		`Screenshot ${lang}/${name} isn't published: add "${name}" to src/assets/screenshots/published.txt, then run scripts/screenshots.sh --sync`,
+	);
+}
+// Captured at 2x on a Retina display: show them at half size, sharp on both kinds of screen.
+const width = Math.round(light.width / 2);
+const loading = eager ? 'eager' : 'lazy';
+---
+
+<figure class="screenshot" data-look="light">
+	<div class="frame" style={`max-width: ${width}px`}>
+		<Image src={light} alt={alt} width={width} densities={[1, 2]} loading={loading} class="look-light" />
+		<Image src={dark} alt={`${alt} (dark appearance)`} width={width} densities={[1, 2]} loading="lazy" class="look-dark" />
+	</div>
+	<div class="toggle" role="group" aria-label="Screenshot appearance">
+		<button type="button" data-show="light" aria-pressed="true">Light</button>
+		<button type="button" data-show="dark" aria-pressed="false">Dark</button>
+	</div>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<script>
+	// One listener for every screenshot on the page.
+	document.addEventListener('click', (event) => {
+		const button = (event.target as Element | null)?.closest<HTMLButtonElement>('.screenshot .toggle button');
+		if (!button) return;
+		const figure = button.closest<HTMLElement>('.screenshot');
+		const look = button.dataset.show;
+		if (!figure || !look) return;
+		figure.dataset.look = look;
+		figure.querySelectorAll<HTMLButtonElement>('.toggle button').forEach((b) => {
+			b.setAttribute('aria-pressed', String(b === button));
+		});
+	});
+</script>
+
+<style>
+	/* The images come from <Image>, outside this component's scoped styles: reach them with
+	   :global under the figure. */
+	.screenshot {
+		margin: 1.5rem 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	/* Never wider than the capture's real size (the panel is much narrower than the window). */
+	.frame {
+		width: 100%;
+	}
+	.frame :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.75rem;
+		box-shadow: 0 2px 16px rgb(0 0 0 / 0.12);
+	}
+	.screenshot[data-look='light'] .frame :global(.look-dark),
+	.screenshot[data-look='dark'] .frame :global(.look-light) {
+		display: none;
+	}
+	.toggle {
+		display: inline-flex;
+		padding: 2px;
+		border-radius: 999px;
+		background: rgb(128 128 128 / 0.14);
+	}
+	.toggle button {
+		appearance: none;
+		border: 0;
+		margin: 0;
+		min-width: 4.5rem;
+		min-height: 2rem;
+		padding: 0.25rem 0.9rem;
+		border-radius: 999px;
+		background: transparent;
+		color: inherit;
+		font: inherit;
+		font-size: 0.875rem;
+		cursor: pointer;
+		opacity: 0.75;
+	}
+	.toggle button[aria-pressed='true'] {
+		background: #1e6ff0;
+		color: #fff;
+		opacity: 1;
+	}
+	.toggle button:focus-visible {
+		outline: 2px solid #1e6ff0;
+		outline-offset: 2px;
+	}
+	figcaption {
+		font-size: 0.875rem;
+		opacity: 0.7;
+		text-align: center;
+		text-wrap: pretty;
+	}
+</style>

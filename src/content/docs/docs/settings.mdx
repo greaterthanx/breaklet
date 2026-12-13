@@ -1,0 +1,72 @@
+---
+title: Settings
+description: Every setting in Breaklet, with what it starts at.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+Open Settings from the cog in the panel (⌘,). Changes apply straight away.
+
+## General
+
+| Setting | Starts at |
+|---|---|
+| Launch at login | On |
+| Language | System default |
+| Show progress in the menu bar icon | On |
+
+- **Language**: English, French, Spanish or German. Breaklet restarts to switch, and keeps today's numbers.
+- **Launch at login**: if macOS asks, allow Breaklet in System Settings › General › Login Items.
+
+## Appearance
+
+| Setting | Choices |
+|---|---|
+| Appearance | Automatic (follows your Mac), Light, Dark |
+| Text size | Default, Large, Larger |
+
+## Reminders
+
+<Screenshot name="reminders" alt="Settings › Reminders: remind after sitting for 1 hour, snooze for 5 minutes, notify with a banner and sound, and the Advanced settings." />
+
+| Setting | Starts at | Range |
+|---|---|---|
+| Remind me after sitting for | 1 hour | 15 min to 3 hours |
+| Snooze for | 5 min | 2 to 30 min |
+| Notify with | Both | Banner, Sound, Both |
+| **Advanced:** Count me as away after no input for | 2 min | 1 to 5 min |
+| **Advanced:** Don't count me as away while a video plays | On | |
+| **Advanced:** While a video plays, count me as away after | 30 min | 10 min to 2 hours |
+| **Advanced:** If I keep working, remind me again every | 10 min | 5 to 30 min |
+
+The video settings keep you "at your desk" while you watch something in a browser or video player without touching anything. The limit stops a video left playing from doing that forever.
+
+**Send a test reminder** shows what a reminder looks like.
+
+## Breaks
+
+<Screenshot name="breaks" alt="Settings › Breaks: the activities Take a walk (5 minutes, the default), Stretch (2 minutes) and Stand & keep working, then the break settings." />
+
+**Activities** are the choices on each reminder. The first is the default, used when you click a reminder itself or **Take a break**. Rename them, change their length, drag to reorder, or **Add** up to five.
+
+| Setting | Starts at | Range |
+|---|---|---|
+| A break counts after being away for | 5 min | 1 to 15 min |
+| Let me know when a break counts | On | |
+| Ask if I'm still standing after a break | On | |
+| Suggest sitting after standing a long time | Off (45 min when on) | 20 min to 2 hours |
+
+See [Breaks](/breaklet/docs/breaks/) and [Standing](/breaklet/docs/standing/) for what these do.
+
+## Pausing
+
+| Setting | Starts at |
+|---|---|
+| Hold reminders during calls and meetings | On |
+| Only remind during working hours | Off (9:00 am to 5:00 pm, Monday to Friday, when on) |
+
+See [Pausing](/breaklet/docs/pausing/).
+
+## About
+
+Your version, links to this guide and the release notes, **Send feedback by email** (copy the address or open your mail app), and **Report a problem** or **Suggest a feature**, which open public forms on GitHub. Your Breaklet and macOS versions are filled in for you.

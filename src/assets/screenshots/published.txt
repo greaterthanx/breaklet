@@ -1,0 +1,9 @@
+# Screenshots published on the website: one page per line, light and dark of each.
+# Every image in this folder is public once the site is deployed, so only these are copied here
+# (by scripts/screenshots.sh) and the build fails if anything else is. The full set of
+# screenshots is in design/screenshots/. After editing, run: scripts/screenshots.sh --sync
+panel
+today
+history
+reminders
+breaks

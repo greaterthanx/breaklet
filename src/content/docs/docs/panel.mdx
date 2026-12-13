@@ -1,0 +1,34 @@
+---
+title: Panel
+description: "The menu-bar figure and the panel: how long you've been sitting and when your next break is."
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+
+## The menu-bar figure
+
+The figure in the menu bar shows where you are at a glance:
+
+| You see | It means |
+|---|---|
+| A seated figure filling in from the bottom | Sitting. The fuller it is, the closer your next break. |
+| An orange figure | A break is due. |
+| A walking figure | You're away, or you've chosen a break and Breaklet is waiting for you to step away. |
+| A standing figure | You've switched to standing. |
+| A dimmed figure | Reminders are paused, or you've just had a break (the figure fills in again as your next break gets closer). The panel says which. |
+
+If you'd rather have a plain figure, turn off **Show progress in the menu bar icon** in [Settings › General](/breaklet/docs/settings/#general).
+
+## The panel
+
+Click the figure to open the panel. At the top, a ring counts down to your next break, with how long you've been sitting and when the break is due. Below it:
+
+<Screenshot name="panel" alt="The Breaklet panel: sitting for 22 minutes, 38 minutes to the next break, buttons to switch to standing, take a break or pause, and today's breaks, sitting and standing time." />
+
+
+- **Switch to standing**: tell Breaklet you're standing. See [Standing](/breaklet/docs/standing/).
+- **Take a break**: start a break now, without waiting for a reminder. See [Breaks](/breaklet/docs/breaks/#taking-a-break-now).
+- **Pause**: stop reminders for a while. See [Pausing](/breaklet/docs/pausing/).
+- **Today**: your breaks, sitting time and standing time so far today. Click them to open the [Today](/breaklet/docs/today/) page.
+
+The icons at the bottom open **History** (⌘Y) and **Settings** (⌘,), and **Quit** Breaklet (⌘Q).

@@ -1,0 +1,11 @@
+/* Added to Starlight's styles for the user guide (astro.config.mjs › customCss). */
+
+/* No single word left alone on a line: headings are balanced, body text avoids a lone last
+   word. Browsers without support just wrap normally. */
+.sl-markdown-content :is(h1, h2, h3, h4),
+h1#_top {
+	text-wrap: balance;
+}
+.sl-markdown-content :is(p, li, td, th, figcaption, blockquote) {
+	text-wrap: pretty;
+}

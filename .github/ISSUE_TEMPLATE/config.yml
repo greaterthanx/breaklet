@@ -1,0 +1,6 @@
+# Only the two forms above, plus a link to the guide; no blank issues.
+blank_issues_enabled: false
+contact_links:
+  - name: User guide
+    url: https://greaterthanx.github.io/breaklet/docs/
+    about: How to use Breaklet, troubleshooting and FAQ.

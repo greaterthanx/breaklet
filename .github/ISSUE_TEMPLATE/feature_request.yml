@@ -1,0 +1,19 @@
+name: Suggest a feature
+description: An idea for Breaklet, or a change to how something works.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like Breaklet to do?
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: What are you trying to do, or what gets in the way today?
+    validations:
+      required: false
